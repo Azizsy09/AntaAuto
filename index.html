@@ -272,6 +272,177 @@ justify-content:space-between; margin-bottom:18px;
 ::-webkit-scrollbar-track { background:transparent; }
 ::-webkit-scrollbar-thumb { background:rgba(201,168,76,.2); border-radius:3px; }
 
+/* ================= LOGIN PAGE ================= */
+#login-screen {
+  position:fixed; inset:0; z-index:9999;
+  background: #080e1a;
+  display:flex; align-items:center; justify-content:center;
+  overflow:hidden;
+}
+#login-screen.hidden { display:none; }
+
+/* animated background grid */
+#login-screen::before {
+  content:'';
+  position:absolute; inset:0;
+  background-image:
+    linear-gradient(rgba(201,168,76,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(201,168,76,.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  animation: gridScroll 20s linear infinite;
+}
+@keyframes gridScroll { from{background-position:0 0} to{background-position:0 60px} }
+
+/* glow orbs */
+.login-orb {
+  position:absolute; border-radius:50%; filter:blur(80px); pointer-events:none;
+}
+.login-orb-1 { width:500px; height:500px; background:rgba(201,168,76,.06); top:-100px; left:-150px; }
+.login-orb-2 { width:400px; height:400px; background:rgba(58,143,196,.07); bottom:-100px; right:-100px; }
+
+/* road decoration */
+.login-road {
+  position:absolute; bottom:0; left:0; right:0; height:6px;
+  background: linear-gradient(90deg, transparent, rgba(201,168,76,.5), transparent);
+  animation: roadScan 3s ease-in-out infinite;
+}
+@keyframes roadScan { 0%,100%{opacity:.3} 50%{opacity:1} }
+
+/* card */
+.login-card {
+  position:relative; z-index:10;
+  background: linear-gradient(145deg, rgba(22,40,64,.95), rgba(10,22,40,.98));
+  border: 1px solid rgba(201,168,76,.3);
+  border-radius: 20px;
+  padding: 48px 44px 40px;
+  width: 100%; max-width: 420px;
+  box-shadow: 0 0 0 1px rgba(201,168,76,.1), 0 40px 100px rgba(0,0,0,.7), 0 0 60px rgba(201,168,76,.05);
+  backdrop-filter: blur(20px);
+}
+
+/* car icon */
+.login-car-icon {
+  text-align:center; margin-bottom:24px;
+}
+.login-car-icon svg { width:80px; height:40px; }
+
+/* brand */
+.login-brand {
+  text-align:center; margin-bottom:32px;
+}
+.login-brand-name {
+  font-family:'Rajdhani',sans-serif; font-size:32px; font-weight:700;
+  color:#f0f4f8; letter-spacing:5px;
+  background: linear-gradient(135deg, #c9a84c, #e8c96a, #c9a84c);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.login-brand-sub {
+  font-size:10px; color:#6a85a0; letter-spacing:4px; text-transform:uppercase; margin-top:2px;
+}
+.login-brand-line {
+  width:40px; height:2px;
+  background: linear-gradient(90deg, transparent, #c9a84c, transparent);
+  margin: 12px auto 0;
+}
+
+/* form */
+.login-form-group {
+  margin-bottom:18px;
+}
+.login-label {
+  display:block; font-size:9px; text-transform:uppercase; letter-spacing:2px;
+  color:#6a85a0; font-weight:600; margin-bottom:7px;
+}
+.login-input-wrap {
+  position:relative;
+}
+.login-input-icon {
+  position:absolute; left:14px; top:50%; transform:translateY(-50%);
+  font-size:15px; pointer-events:none; opacity:.5;
+}
+.login-input {
+  width:100%;
+  background: rgba(10,22,40,.8);
+  border: 1px solid rgba(201,168,76,.2);
+  border-radius: 10px;
+  padding: 12px 14px 12px 42px;
+  color: #f0f4f8;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color .25s, box-shadow .25s, background .25s;
+}
+.login-input:focus {
+  border-color: rgba(201,168,76,.6);
+  background: rgba(201,168,76,.04);
+  box-shadow: 0 0 0 3px rgba(201,168,76,.08);
+}
+.login-input::placeholder { color: #6a85a0; }
+
+/* btn */
+.login-btn {
+  width:100%; padding:13px;
+  background: linear-gradient(135deg, #c9a84c, #e8c96a);
+  border: none; border-radius: 10px;
+  color: #0a1628; font-family:'DM Sans',sans-serif;
+  font-size:14px; font-weight:700; letter-spacing:1px;
+  cursor:pointer; margin-top:8px;
+  transition: transform .2s, box-shadow .2s, opacity .2s;
+  position:relative; overflow:hidden;
+}
+.login-btn::before {
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(135deg, transparent 30%, rgba(255,255,255,.15));
+  opacity:0; transition:opacity .2s;
+}
+.login-btn:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(201,168,76,.4); }
+.login-btn:hover::before { opacity:1; }
+.login-btn:active { transform:translateY(0); }
+
+/* error */
+.login-error {
+  background: rgba(231,76,60,.1); border:1px solid rgba(231,76,60,.3);
+  border-radius:8px; padding:10px 14px;
+  color:#e74c3c; font-size:12px; font-weight:600;
+  margin-top:14px; text-align:center;
+  display:none;
+}
+.login-error.show { display:block; animation:errorIn .3s ease; }
+@keyframes errorIn { from{opacity:0;transform:translateY(-4px)} to{opacity:1;transform:none} }
+
+/* shake */
+.shake { animation: shakeCard .4s ease; }
+@keyframes shakeCard {
+  0%,100%{transform:translateX(0)}
+  20%{transform:translateX(-8px)}
+  40%{transform:translateX(8px)}
+  60%{transform:translateX(-6px)}
+  80%{transform:translateX(6px)}
+}
+
+/* footer hint */
+.login-footer {
+  text-align:center; margin-top:22px;
+  font-size:10px; color:rgba(106,133,160,.5); letter-spacing:1px;
+}
+
+/* app hidden until logged in */
+#app-shell { display:none; }
+#app-shell.visible { display:block; }
+
+/* logout btn */
+.logout-btn {
+  display:inline-flex; align-items:center; gap:6px;
+  padding:5px 12px; border-radius:7px;
+  background:rgba(231,76,60,.1); color:#e74c3c;
+  border:1px solid rgba(231,76,60,.25);
+  cursor:pointer; font-size:11px; font-weight:600;
+  transition:background .2s;
+}
+.logout-btn:hover { background:rgba(231,76,60,.22); }
+/* =============================================== */
+
 .toast {
 position:fixed; bottom:20px; right:20px;
 background:linear-gradient(135deg,#162840,#1e3a55);
@@ -291,6 +462,76 @@ height:3px; background:rgba(201,168,76,.15); border-radius:2px; margin-top:6px; 
 
 </head>
 <body>
+
+<!-- ======================== LOGIN PAGE ======================== -->
+<div id="login-screen">
+  <div class="login-orb login-orb-1"></div>
+  <div class="login-orb login-orb-2"></div>
+  <div class="login-road"></div>
+
+  <div class="login-card" id="login-card">
+
+    <!-- Car SVG icon -->
+    <div class="login-car-icon">
+      <svg viewBox="0 0 120 55" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- body -->
+        <rect x="5" y="25" width="110" height="20" rx="5" fill="rgba(201,168,76,.15)" stroke="rgba(201,168,76,.5)" stroke-width="1.5"/>
+        <!-- roof -->
+        <path d="M30 25 L40 10 L80 10 L90 25" fill="rgba(201,168,76,.1)" stroke="rgba(201,168,76,.5)" stroke-width="1.5" stroke-linejoin="round"/>
+        <!-- windows -->
+        <path d="M43 24 L50 13 L70 13 L77 24" fill="rgba(58,143,196,.2)" stroke="rgba(58,143,196,.4)" stroke-width="1"/>
+        <!-- wheels -->
+        <circle cx="30" cy="45" r="9" fill="#0a1628" stroke="rgba(201,168,76,.6)" stroke-width="2"/>
+        <circle cx="30" cy="45" r="4" fill="rgba(201,168,76,.3)"/>
+        <circle cx="90" cy="45" r="9" fill="#0a1628" stroke="rgba(201,168,76,.6)" stroke-width="2"/>
+        <circle cx="90" cy="45" r="4" fill="rgba(201,168,76,.3)"/>
+        <!-- headlight -->
+        <rect x="110" y="28" width="6" height="8" rx="2" fill="rgba(232,201,106,.7)"/>
+        <!-- taillight -->
+        <rect x="4" y="28" width="5" height="8" rx="2" fill="rgba(231,76,60,.5)"/>
+        <!-- speed lines -->
+        <line x1="0" y1="30" x2="8" y2="30" stroke="rgba(201,168,76,.3)" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="0" y1="35" x2="5" y2="35" stroke="rgba(201,168,76,.2)" stroke-width="1" stroke-linecap="round"/>
+        <line x1="0" y1="38" x2="7" y2="38" stroke="rgba(201,168,76,.15)" stroke-width="1" stroke-linecap="round"/>
+      </svg>
+    </div>
+
+    <!-- Brand -->
+    <div class="login-brand">
+      <div class="login-brand-name">ANTA</div>
+      <div class="login-brand-sub">Automobile · Espace Pro</div>
+      <div class="login-brand-line"></div>
+    </div>
+
+    <!-- Form -->
+    <form id="login-form" onsubmit="handleLogin(event)">
+      <div class="login-form-group">
+        <label class="login-label" for="login-username">Identifiant</label>
+        <div class="login-input-wrap">
+          <span class="login-input-icon">👤</span>
+          <input class="login-input" type="text" id="login-username"
+            placeholder="admin" autocomplete="username" required />
+        </div>
+      </div>
+      <div class="login-form-group">
+        <label class="login-label" for="login-password">Mot de passe</label>
+        <div class="login-input-wrap">
+          <span class="login-input-icon">🔒</span>
+          <input class="login-input" type="password" id="login-password"
+            placeholder="••••••••" autocomplete="current-password" required />
+        </div>
+      </div>
+      <button type="submit" class="login-btn" id="login-btn">🚀 &nbsp; ACCÉDER AU DASHBOARD</button>
+      <div class="login-error" id="login-error">❌ Identifiants incorrects. Veuillez réessayer.</div>
+    </form>
+
+    <div class="login-footer">ANTA Automobile · Système de gestion sécurisé</div>
+  </div>
+</div>
+<!-- ========================================================== -->
+
+<!-- APP SHELL (hidden until logged in) -->
+<div id="app-shell">
 
 <!-- LOADING -->
 
@@ -344,6 +585,7 @@ height:3px; background:rgba(201,168,76,.15); border-radius:2px; margin-top:6px; 
 <button class="btn btn-outline btn-sm" onclick="syncData()">🔄 Sync</button>
 <button class="btn btn-outline btn-sm" onclick="exportCSV()">⬇ Export CSV</button>
 <button class="btn btn-gold" onclick="openModal()">＋ Ajouter véhicule</button>
+<button class="logout-btn" onclick="handleLogout()" title="Déconnexion">🚪 Logout</button>
 </div>
 </div>
 
@@ -582,6 +824,8 @@ value="" style="font-size:11px" />
 </div>
 
 <div class="toast" id="toast"></div>
+
+</div><!-- /app-shell -->
 
 <script>
 // ============================================================
@@ -1152,26 +1396,78 @@ a.click();
 showToast('📥 Export CSV téléchargé !');
 }
 
+// ============================================================
+// LOGIN LOGIC  (admin / admin)
+// ============================================================
+const LOGIN_USER = 'admin';
+const LOGIN_PASS = 'admin';
+
+function handleLogin(e) {
+  e.preventDefault();
+  const u = document.getElementById('login-username').value.trim();
+  const p = document.getElementById('login-password').value;
+  const errEl  = document.getElementById('login-error');
+  const card   = document.getElementById('login-card');
+  const btn    = document.getElementById('login-btn');
+
+  if (u === LOGIN_USER && p === LOGIN_PASS) {
+    btn.textContent = '✅  CONNEXION RÉUSSIE...';
+    btn.style.opacity = '.7';
+    setTimeout(() => {
+      document.getElementById('login-screen').classList.add('hidden');
+      document.getElementById('app-shell').classList.add('visible');
+      initApp();
+    }, 600);
+  } else {
+    errEl.classList.remove('show');
+    void errEl.offsetHeight;
+    errEl.classList.add('show');
+    card.classList.remove('shake');
+    void card.offsetHeight;
+    card.classList.add('shake');
+  }
+}
+
+function handleLogout() {
+  document.getElementById('app-shell').classList.remove('visible');
+  document.getElementById('login-screen').classList.remove('hidden');
+  document.getElementById('login-username').value = '';
+  document.getElementById('login-password').value = '';
+  document.getElementById('login-error').classList.remove('show');
+  const btn = document.getElementById('login-btn');
+  btn.textContent = '🚀 \u00A0 ACCÉDER AU DASHBOARD';
+  btn.style.opacity = '1';
+  setTimeout(() => document.getElementById('login-username').focus(), 100);
+}
+
+// ============================================================
+// INIT  — called after successful login
+// ============================================================
+function initApp() {
+  document.getElementById('page-date').textContent =
+    new Date().toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+
+  if (SCRIPT_URL) {
+    document.getElementById('config-url').value = SCRIPT_URL;
+    syncData();
+  } else {
+    setLoading(false);
+    vehicles = JSON.parse(localStorage.getItem('anta_veh_cache') || '[]');
+    renderAll();
+    setSyncStatus('err', 'Non configuré');
+  }
+}
+
+// Focus username on page load
+window.addEventListener('load', () => {
+  document.getElementById('login-username').focus();
+});
+
 function showToast(msg, color = 'var(--green)') {
 const t = document.getElementById('toast');
 t.textContent = msg; t.style.borderColor = color; t.style.color = color;
 t.classList.add('show');
 setTimeout(() => t.classList.remove('show'), 3500);
-}
-
-// ============================================================
-// INIT
-// ============================================================
-document.getElementById('page-date').textContent = new Date().toLocaleDateString('fr-FR',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
-
-if (SCRIPT_URL) {
-document.getElementById('config-url').value = SCRIPT_URL;
-syncData();
-} else {
-setLoading(false);
-vehicles = JSON.parse(localStorage.getItem('anta_veh_cache') || '[]');
-renderAll();
-setSyncStatus('err', 'Non configuré');
 }
 </script>
 
